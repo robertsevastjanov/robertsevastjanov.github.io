@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Reconcile: Bank and ledger matching</title>
+<meta name="description" content="Pairs bank payments with invoices that share no ID, says why, and hands the doubtful ones to a person.">
+<meta property="og:title" content="Reconcile: Bank and ledger matching"><meta property="og:description" content="Pairs bank payments with invoices that share no ID, says why, and hands the doubtful ones to a person."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="me" href="../index.html">Roberts Sevastjanovs</a>
+<nav aria-label="Main"><a href="../index.html#products">Products</a><a href="../index.html#clients">Client work</a><a href="../index.html#experience">Experience</a><a href="../index.html#cv">CV and contact</a></nav></header>
+<main id="main">
+<article class="case"><header><p class="kind">Bank and ledger matching</p><h1>Reconcile</h1><p class="lede">Pairs bank payments with invoices that share no ID, says why, and hands the doubtful ones to a person.</p><p class="go"><a href="../index.html#products">All products</a></p></header>
+<figure class="main"><img src="../assets/img/reconcile-group.webp" width="1440" height="900" alt="Reconcile with its sample data"></figure>
+<div class="cols"><section><h2>The problem</h2><p>A bank statement and a list of invoices describe the same payments in different words. Matching them by hand is slow, and a tool that guesses quietly is worse.</p></section><section><h2>What it does</h2><ul><li>Matches two Excel or CSV files by ID, or by amount, date and description when there is no ID.</li><li>Gives a reason for every pair. Only clear pairs match by themselves; the rest wait for Accept or Reject.</li><li>Shows both records side by side; one key confirms, refuses or takes a decision back.</li><li>Ends in a statement that splits the whole difference, to the cent, into where it comes from.</li><li>Offers one payment for several invoices, or an invoice paid in parts, as a single decision. Several rows can also be joined by hand.</li><li>Keeps notes and a list of every action with its time, and writes both into the Excel report.</li><li>Marks part payments, payments made twice and amounts that differ.</li><li>Reads the invoice list that Invoice Intelligence exports and the payment list that Business Automation makes.</li><li>Finds any row, step or action from one search field; an amount is found in any usual spelling.</li></ul></section>
+<section><h2>How it was checked</h2><ul><li>307 automated tests and 48 browser runs at desktop and phone size pass (23 December 2026, version 0.5.0).</li><li>On an invented file of 41,100 against 43,000 rows, with 1,500 invoices paid in two parts, all 1,500 were found in 4.9 seconds (one run on my Mac).</li></ul></section><section><h2>What it does not do</h2><ul><li>It runs on a local computer and has no public demo. I can show it live in an interview.</li><li>Several rows against several rows are not supported. The file messages and the Excel report are in English only.</li></ul></section>
+<section><h2>My part</h2><p>I set the problem, the scope and what counts as correct, tried the result and decided when it was ready. It is checked by the tests named here.</p></section><section><h2>Built with</h2><p>Python, FastAPI, openpyxl, React, TypeScript, pytest, Playwright</p></section></div><section class="built"><h2>How it is built</h2><ol><li><b>parsing, validation</b><span>Reads Excel and CSV with limits. Document numbers stay text, so leading zeros survive.</span></li><li><b>txsuggest</b><span>Proposes which column is the amount, the date, the text and the currency.</span></li><li><b>txmatch</b><span>Pairs by amount, date and text with fixed weights. Only a clear best pair matches by itself.</span></li><li><b>txhints</b><span>Finds one payment for several invoices, part payments and repeats, and offers them to a person.</span></li><li><b>statement, export</b><span>Checks that every row is counted once and splits the difference to the cent.</span></li></ol><ul><li>A local FastAPI service does the matching and the totals. The React page shows them and sends back the person&#x27;s decisions.</li><li>A person&#x27;s decisions are kept apart from the result and applied again on every run, which is why each can be taken back.</li><li>Files live in memory only and are cleared after 30 minutes. The report never contains a formula made from file content.</li></ul></section><figure><img src="../assets/img/reconcile-statement.webp" width="1440" height="900" alt="Reconcile, another screen" loading=lazy></figure></article>
+</main>
+<footer class="foot"><p>Roberts Sevastjanovs, Riga, Latvia</p><p><a href="mailto:excellentrs7@gmail.com">excellentrs7@gmail.com</a> <a href="https://www.linkedin.com/in/roberts-sevastjanovs">LinkedIn</a> <a href="https://github.com/robertsevastjanov">GitHub</a></p><p>This site sets no cookies and counts no visitors.</p></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Business Automation: Office lists, checked step by step</title>
+<meta name="description" content="Checks the lists an office works through by hand, stops what is wrong and writes the files that follow.">
+<meta property="og:title" content="Business Automation: Office lists, checked step by step"><meta property="og:description" content="Checks the lists an office works through by hand, stops what is wrong and writes the files that follow."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="me" href="../index.html">Roberts Sevastjanovs</a>
+<nav aria-label="Main"><a href="../index.html#products">Products</a><a href="../index.html#clients">Client work</a><a href="../index.html#experience">Experience</a><a href="../index.html#cv">CV and contact</a></nav></header>
+<main id="main">
+<article class="case"><header><p class="kind">Office lists, checked step by step</p><h1>Business Automation</h1><p class="lede">Checks the lists an office works through by hand, stops what is wrong and writes the files that follow.</p><p class="go"><a class="btn" href="../demos/business-automation/#sample">Open the demo</a><a href="../index.html#products">All products</a></p></header>
+<figure class="main"><img src="../assets/img/automation-flow.webp" width="1440" height="900" alt="Business Automation with its sample data"></figure>
+<div class="cols"><section><h2>The problem</h2><p>Before paying, reminding or shipping, someone reads a long list line by line. A repeated invoice or a changed bank account is easy to miss at line 200.</p></section><section><h2>What it does</h2><ul><li>Runs three processes from the list to the finished files: supplier invoices, overdue invoices, orders and stock.</li><li>Draws the flow with real counts: how many rows went on at each step, how many stopped, and why.</li><li>Checks sums, VAT rates, IBAN check digits, a second account for the same supplier, repeats and free stock.</li><li>Puts doubtful rows in a queue where you correct, accept, approve, refuse or ask the supplier, and can undo it.</li><li>Closes what has been downloaded. Decisions made later go into a second file, so nothing is paid twice.</li><li>Runs the same saved flow on every new list in a folder, with one command and no page.</li></ul></section>
+<section><h2>How it was checked</h2><ul><li>329 unit tests and 35 browser tests pass (23 December 2026, version 0.1.0).</li><li>In the sample I corrected, accepted and approved rows and exported twice: 23 payments, then 4 more, and no invoice in both files.</li></ul></section><section><h2>What it does not do</h2><ul><li>The sample lists are invented, and no customer uses it yet.</li><li>The payment list is a table to check, not a bank file. Nothing is sent or paid by the program.</li><li>Credit notes are held back, not processed.</li></ul></section>
+<section><h2>My part</h2><p>I set the problem, the scope and what counts as correct, tried the result and decided when it was ready. It is checked by the tests named here.</p></section><section><h2>Built with</h2><p>TypeScript, React, Vite, Node, Vitest, Playwright</p></section></div><section class="built"><h2>How it is built</h2><ol><li><b>read</b><span>Excel, CSV and e-invoices become one table. Headings are recognised in English, Latvian and Russian.</span></li><li><b>steps</b><span>Each step sends a row on, to a person, or aside, always with a reason.</span></li><li><b>run</b><span>Holds the way of every row and the decisions of the person.</span></li><li><b>register</b><span>Remembers what has left, so the same invoice or order line does not leave again.</span></li><li><b>files</b><span>Writes the payment list, letters, picking list and a report of where each row went.</span></li></ol><ul><li>One engine for the page and for the folder command, so both give the same result.</li><li>Every row must be in exactly one place. The program checks this balance itself, and random tests check it after every action.</li><li>A saved run that comes back as a file is not trusted: it can stop a row, but it cannot approve one.</li></ul></section><figure><img src="../assets/img/automation-review.webp" width="1440" height="900" alt="Business Automation, another screen" loading=lazy></figure></article>
+</main>
+<footer class="foot"><p>Roberts Sevastjanovs, Riga, Latvia</p><p><a href="mailto:excellentrs7@gmail.com">excellentrs7@gmail.com</a> <a href="https://www.linkedin.com/in/roberts-sevastjanovs">LinkedIn</a> <a href="https://github.com/robertsevastjanov">GitHub</a></p><p>This site sets no cookies and counts no visitors.</p></footer>
+</body>
+</html>

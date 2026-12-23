@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>NIVEL: Construction bid comparison</title>
+<meta name="description" content="Shows why the cheapest bid may not be the cheapest: errors, missing work and prices put on the same footing.">
+<meta property="og:title" content="NIVEL: Construction bid comparison"><meta property="og:description" content="Shows why the cheapest bid may not be the cheapest: errors, missing work and prices put on the same footing."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="me" href="../index.html">Roberts Sevastjanovs</a>
+<nav aria-label="Main"><a href="../index.html#products">Products</a><a href="../index.html#clients">Client work</a><a href="../index.html#experience">Experience</a><a href="../index.html#cv">CV and contact</a></nav></header>
+<main id="main">
+<article class="case"><header><p class="kind">Construction bid comparison</p><h1>NIVEL</h1><p class="lede">Shows why the cheapest bid may not be the cheapest: errors, missing work and prices put on the same footing.</p><p class="go"><a class="btn" href="../demos/nivel/app.html">Open the demo</a><a href="../index.html#products">All products</a></p></header>
+<figure class="main"><img src="../assets/img/nivel-leveling.webp" width="1440" height="900" alt="NIVEL with its sample data"></figure>
+<div class="cols"><section><h2>The problem</h2><p>Contractors price the same job in differently built spreadsheets. One forgets a line, another multiplies wrongly, a third changes a quantity. The lowest number on the last page then says little about the real price.</p></section><section><h2>What it does</h2><ul><li>Reads Latvian local estimates and priced bills of quantities from Excel or CSV.</li><li>Recalculates every line, subtotal, markup and VAT, and marks what does not add up.</li><li>Matches each line to the client&#x27;s list and leaves uncertain matches to a person.</li><li>Ranks the bids by stated price and again at equal scope, and lists every amount between the two.</li><li>Compares every item with one chosen bid and shows what the missing work is worth, as an estimate.</li><li>Takes your own price for missing work, notes, and the chosen bidder with a reason. Every total says whose number it is.</li><li>Writes requests to bidders and an Excel report. No letter tells one bidder what another offered. Files stay in the browser.</li></ul></section>
+<section><h2>How it was checked</h2><ul><li>217 unit tests and 36 browser tests pass (23 December 2026, version 0.3.0).</li><li>In the sample project the bid with the lowest stated price comes third after levelling.</li></ul></section><section><h2>What it does not do</h2><ul><li>The sample bids are invented, and no customer uses it yet.</li><li>Without item codes, about a quarter of the lines that bidders had reworded waited for a person in my test.</li><li>It does not give legal advice on procurement.</li></ul></section>
+<section><h2>My part</h2><p>I set the problem, the scope and what counts as correct, tried the result and decided when it was ready. It is checked by the tests named here.</p></section><section><h2>Built with</h2><p>TypeScript, React, Vite, ExcelJS, Vitest, Playwright</p></section></div><section class="built"><h2>How it is built</h2><ol><li><b>read-xlsx, read-csv</b><span>Reads each bid in a web worker with a time limit. Formulas are never run.</span></li><li><b>detect, structure</b><span>Finds the columns, sections, subtotals and markups of an estimate.</span></li><li><b>audit</b><span>Recalculates every line, subtotal, markup and VAT.</span></li><li><b>match, level</b><span>Matches lines to the client&#x27;s list and puts the bids on the same footing.</span></li><li><b>letters, export</b><span>Requests to bidders, an Excel report and a project file.</span></li></ol><ul><li>The engine is plain TypeScript without the browser, so tests run the same code as the page.</li><li>Fixed rules only: the same files always give the same result, and every number leads back to a cell.</li><li>What is uncertain is shown and left to a person, for example whether “1,000” is a thousand or one.</li></ul></section><figure><img src="../assets/img/nivel-decision.webp" width="1440" height="900" alt="NIVEL, another screen" loading=lazy></figure></article>
+</main>
+<footer class="foot"><p>Roberts Sevastjanovs, Riga, Latvia</p><p><a href="mailto:excellentrs7@gmail.com">excellentrs7@gmail.com</a> <a href="https://www.linkedin.com/in/roberts-sevastjanovs">LinkedIn</a> <a href="https://github.com/robertsevastjanov">GitHub</a></p><p>This site sets no cookies and counts no visitors.</p></footer>
+</body>
+</html>

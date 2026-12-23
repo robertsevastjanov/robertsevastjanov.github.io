@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>LeadOS: Client leads from real notices</title>
+<meta name="description" content="Reads a tender or a job ad, shows why the company may need you, and keeps the next step.">
+<meta property="og:title" content="LeadOS: Client leads from real notices"><meta property="og:description" content="Reads a tender or a job ad, shows why the company may need you, and keeps the next step."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="me" href="../index.html">Roberts Sevastjanovs</a>
+<nav aria-label="Main"><a href="../index.html#products">Products</a><a href="../index.html#clients">Client work</a><a href="../index.html#experience">Experience</a><a href="../index.html#cv">CV and contact</a></nav></header>
+<main id="main">
+<article class="case"><header><p class="kind">Client leads from real notices</p><h1>LeadOS</h1><p class="lede">Reads a tender or a job ad, shows why the company may need you, and keeps the next step.</p><p class="go"><a class="btn" href="../demos/leados/#sample">Open the demo</a><a href="../index.html#products">All products</a></p></header>
+<figure class="main"><img src="../assets/img/leados-signal.webp" width="1440" height="900" alt="LeadOS with its sample data"></figure>
+<div class="cols"><section><h2>The problem</h2><p>A small studio reads tenders, job ads and news to find its next client. The deadline, the budget and the real need are buried in the text, and after a week nobody remembers whom to call.</p></section><section><h2>What it does</h2><ul><li>Finds the company, deadline, budget, place, contact and the service asked for, and marks each one in the original text.</li><li>Scores the lead by five visible rules. What the text does not say is shown as unknown, never as a no.</li><li>Asks instead of guessing: a date that can be read two ways, or one company under two spellings.</li><li>Keeps a company card in which every fact has a source and a date.</li><li>Writes letter drafts in English, Latvian and Russian. &quot;Do not contact&quot; blocks them.</li><li>Shows overdue and today&#x27;s steps first, and exports the pipeline to Excel or CSV.</li></ul></section>
+<section><h2>How it was checked</h2><ul><li>467 unit tests and 50 browser tests pass (23 December 2026, version 0.1.0).</li><li>A separate check with invented notices outside the sample, in three languages, found one gap: a budget phrase that is usual in Latvian. It is fixed and has its own tests.</li></ul></section><section><h2>What it does not do</h2><ul><li>It does not search the web and sends nothing: you bring the texts.</li><li>It reads by patterns and word lists, so it can miss a value written in an unusual way.</li><li>The sample notices are invented, and no studio uses it yet.</li></ul></section>
+<section><h2>My part</h2><p>I set the problem, the scope and what counts as correct, tried the result and decided when it was ready. It is checked by the tests named here.</p></section><section><h2>Built with</h2><p>TypeScript, React, Vite, IndexedDB, Vitest, Playwright</p></section></div><section class="built"><h2>How it is built</h2><ol><li><b>read</b><span>Pasted text, mail, lists and SiteDoctor reports become signals. The original is never changed.</span></li><li><b>find</b><span>Finds dates, money, places, addresses and needs, each with its position in the text.</span></li><li><b>rules</b><span>Gives points for service, deadline, budget, place and contact, or says unknown.</span></li><li><b>workspace</b><span>Every action makes a new state, so each can be taken back.</span></li><li><b>letters, pipeline</b><span>Drafts from templates, next steps by date, exports.</span></li></ol><ul><li>No AI: every result follows from a word or a rule that the user can read and change.</li><li>Two companies are joined only after a person says yes.</li><li>A workspace file from outside is checked value by value and cannot lift a &quot;do not contact&quot;.</li></ul></section><figure><img src="../assets/img/leados-company.webp" width="1440" height="900" alt="LeadOS, another screen" loading=lazy></figure><figure><img src="../assets/img/leados-pipeline.webp" width="1440" height="900" alt="LeadOS, another screen" loading=lazy></figure></article>
+</main>
+<footer class="foot"><p>Roberts Sevastjanovs, Riga, Latvia</p><p><a href="mailto:excellentrs7@gmail.com">excellentrs7@gmail.com</a> <a href="https://www.linkedin.com/in/roberts-sevastjanovs">LinkedIn</a> <a href="https://github.com/robertsevastjanov">GitHub</a></p><p>This site sets no cookies and counts no visitors.</p></footer>
+</body>
+</html>

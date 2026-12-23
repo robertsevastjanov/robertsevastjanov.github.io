@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>SiteDoctor: Website diagnostics</title>
+<meta name="description" content="Type a website address and get the cause of the problem first, then the fix.">
+<meta property="og:title" content="SiteDoctor: Website diagnostics"><meta property="og:description" content="Type a website address and get the cause of the problem first, then the fix."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="me" href="../index.html">Roberts Sevastjanovs</a>
+<nav aria-label="Main"><a href="../index.html#products">Products</a><a href="../index.html#clients">Client work</a><a href="../index.html#experience">Experience</a><a href="../index.html#cv">CV and contact</a></nav></header>
+<main id="main">
+<article class="case"><header><p class="kind">Website diagnostics</p><h1>SiteDoctor</h1><p class="lede">Type a website address and get the cause of the problem first, then the fix.</p><p class="go"><a class="btn" href="https://github.com/robertsevastjanov/sitedoctor">Read the source code</a><a href="../index.html#products">All products</a></p></header>
+<figure class="main"><img src="../assets/img/sitedoctor-site.webp" width="1440" height="900" alt="SiteDoctor with its sample data"></figure>
+<div class="cols"><section><h2>The problem</h2><p>When a site is down, one broken thing causes five error messages. The useful answer is which one came first.</p></section><section><h2>What it does</h2><ul><li>Follows a request step by step: name, connection, certificate, server, redirects, protection, links, speed.</li><li>Names the root cause and marks later failures as its consequences.</li><li>Checks search data, basic accessibility, forms and page weight.</li><li>Shows the proof beside each problem and the exact change to make, ready to copy.</li><li>Compares two runs: fixed, new, still open.</li><li>Reads a whole site: broken links with the closest working page, redirects in a circle, repeated titles, pages no link leads to. It obeys robots.txt and ends in a report and a ready sitemap.</li></ul></section>
+<section><h2>How it was checked</h2><ul><li>246 unit tests and 232 browser checks pass on my computer (23 December 2026, version 0.4.0).</li><li>GitHub runs the unit tests on Linux and macOS for every published version.</li><li>22 of 22 planted faults found with no false alarms, in the project&#x27;s own benchmark.</li></ul></section><section><h2>What it does not do</h2><ul><li>It is not a full accessibility audit, and it does not see links that JavaScript adds later.</li><li>The whole-site check was tried on two small sites of my own, not yet on a large one.</li></ul></section>
+<section><h2>My part</h2><p>I set the problem, the scope and what counts as correct, tried the result and decided when it was ready. It is checked by the tests named here.</p></section><section><h2>Built with</h2><p>Python standard library, pytest, GitHub Actions, MIT licence</p></section></div><section class="built"><h2>How it is built</h2><ol><li><b>safety</b><span>Refuses private and internal addresses, for the page, every redirect and every link.</span></li><li><b>checks</b><span>Name, connection, certificate, server, redirects and speed, in the order a browser needs them.</span></li><li><b>page, links, crawl</b><span>Reads the page itself and, within limits, the whole site: search data, forms, basic accessibility, links.</span></li><li><b>advice</b><span>Turns a finding into the change to make, with the proof beside it.</span></li><li><b>report, history</b><span>Markdown, JSON and CSV, and the comparison of two runs.</span></li></ol><ul><li>Python&#x27;s standard library only: nothing to install and no dependency to keep up to date.</li><li>The connection goes to the address that was checked, so a name cannot switch to an internal machine in between.</li><li>Text from a checked site is treated as hostile: it is made harmless in every export, so it cannot become a formula or markup.</li></ul></section><figure><img src="../assets/img/sitedoctor-paths.webp" width="1440" height="900" alt="SiteDoctor, another screen" loading=lazy></figure></article>
+</main>
+<footer class="foot"><p>Roberts Sevastjanovs, Riga, Latvia</p><p><a href="mailto:excellentrs7@gmail.com">excellentrs7@gmail.com</a> <a href="https://www.linkedin.com/in/roberts-sevastjanovs">LinkedIn</a> <a href="https://github.com/robertsevastjanov">GitHub</a></p><p>This site sets no cookies and counts no visitors.</p></footer>
+</body>
+</html>

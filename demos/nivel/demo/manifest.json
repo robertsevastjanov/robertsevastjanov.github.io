@@ -1,0 +1,33 @@
+{
+  "project": {
+    "name": "DEMO: Fasādes atjaunošana, Parauga iela 1",
+    "expectedPrice": "250000"
+  },
+  "files": [
+    {
+      "file": "00_apjomi.xlsx",
+      "role": "reference",
+      "name": "Darbu apjomu saraksts"
+    },
+    {
+      "file": "A_alfa_lbn.xlsx",
+      "role": "bid",
+      "name": "Alfa (demo)"
+    },
+    {
+      "file": "B_beta_boq.xlsx",
+      "role": "bid",
+      "name": "Beta (demo)"
+    },
+    {
+      "file": "C_gamma_lbn.xlsx",
+      "role": "bid",
+      "name": "Gamma (demo)"
+    },
+    {
+      "file": "D_delta.csv",
+      "role": "bid",
+      "name": "Delta (demo)"
+    }
+  ]
+}
